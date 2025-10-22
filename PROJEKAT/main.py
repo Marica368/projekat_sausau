@@ -1,4 +1,4 @@
-#   1. Importovanje potrebnih biblioteka
+#Importovanje potrebnih biblioteka
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -18,7 +18,8 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 #Resavanje warninga
 warnings.filterwarnings("ignore")
 
-#   2. Učitavanje i obrada podataka
+#   1. Priprema i preprocesiranje podataka
+#Učitavanje i obrada podataka
 titanic_data = pd.read_csv('data.csv')
 
 #Prikaz prvih 5 redova
@@ -36,7 +37,7 @@ print(titanic_data.isnull().sum())
 print("--------------------------------------------------------")
 
 
-#   3. Početno preprocesiranje podataka
+#Početno preprocesiranje podataka
 
 #Rukovanje nedostajućim vrednostima
 
@@ -88,7 +89,7 @@ print(titanic_data.head())
 print("--------------------------------------------------------")
 
 
-#   4. Eksplorativna analiza skupa
+#   2. Eksplorativna analiza skupa
 
 sns.set(style="whitegrid")
 
@@ -111,7 +112,7 @@ plt.title('Mapa korelacija između atributa')
 plt.show()
 
 
-#   5. Odabir i treniranje modela
+#   3. Odabir i treniranje modela
 print("Početak treninga modela...")
 
 X = titanic_data.drop('Survived', axis=1)
@@ -136,7 +137,7 @@ print("- titanic_train_processed.csv (trening skup)")
 print("- titanic_test_processed.csv (test skup)")
 print("--------------------------------------------------------")
 
-#   6. Unakrsna validacija modela
+#   4. Unakrsna validacija modela
 #Isprobavanje više modela koristeći unakrsnu validaciju
 print("Poređenje performansi različitih modela pomoću unakrsne validacije:")
 models = {
@@ -151,7 +152,7 @@ for name, model in models.items():
     print(f"{name}: Srednja tačnost = {scores.mean():.4f} (Standardna devijacija = {scores.std():.4f})")
 print("--------------------------------------------------------")
 
-#   7. Podešavanje hiperparametara kreiranog modela (Random Forest)
+#   5. Podešavanje hiperparametara kreiranog modela (Random Forest)
 print("Podešavanje hiperparametara za Random Forest model...")
 
 param_grid = {
@@ -170,7 +171,7 @@ print("--------------------------------------------------------")
 
 final_model = grid_search.best_estimator_
 
-#   8. Analiza rezultata predikcije finalnog modela
+#   6. Analiza rezultata predikcije finalnog modela
 Y_pred = final_model.predict(X_test)
 
 print("Metrike finalnog modela na test podacima:")
@@ -187,7 +188,7 @@ plt.ylabel('Stvarna klasa')
 plt.title('Matrica konfuzije')
 plt.show()
 
-#   9. Vizualna analiza najuticajnijih atributa
+#   7. Vizualna analiza - odabir najbitnijih atributa
 importances = final_model.feature_importances_
 feature_names = X.columns
 feature_importance_df = pd.DataFrame({'Atribut': feature_names, 'Značajnost': importances}).sort_values(by='Značajnost', ascending=False)
